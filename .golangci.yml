@@ -3,7 +3,6 @@ linters:
   default: all
   disable:
     - cyclop # function cyclomatic complexity
-    - depguard # import allow/deny list
     - dupl # duplicated code blocks
     - dupword # repeated words in comments and strings
     - err113 # static sentinel errors instead of inline ones
@@ -35,6 +34,17 @@ linters:
       - path: _test\.go # tests may read the clock and environment
         linters: [forbidigo]
   settings:
+    depguard:
+      rules:
+        base: # standard library only
+          files: ["**/internal/bip39/*.go", "**/data/*.go", "!$test"]
+          allow: [$gostd]
+        cmd: # wires it all together
+          files: ["**/cmd/*.go", "!$test"]
+          allow: [$gostd, github.com/zerdaks/bip-0039]
+        test:
+          files: ["$test"]
+          allow: [$gostd, github.com/stretchr/testify, github.com/zerdaks/bip-0039]
     errchkjson:
       check-error-free-encoding: true # don't ask to check marshals that can't fail
     exhaustive:
