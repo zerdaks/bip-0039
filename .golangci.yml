@@ -50,7 +50,11 @@ linters:
     exhaustive:
       default-signifies-exhaustive: true # a default case counts as handling every value
     forbidigo:
+      analyze-types: true # match log calls by package, whatever the import is named
       forbid:
+        - pattern: ^(log|slog)\.
+          pkg: ^log(/slog)?$
+          msg: log from cmd/, or return the error
         - pattern: ^(fmt\.Print(|f|ln)|print|println)$
           msg: print from cmd/, or write to an io.Writer
         - pattern: ^time\.Now$
