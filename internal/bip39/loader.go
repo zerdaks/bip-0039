@@ -2,9 +2,9 @@ package bip39
 
 import (
 	"bufio"
+	"errors"
 	"fmt"
 	"io/fs"
-	log "log/slog"
 	"strings"
 )
 
@@ -15,11 +15,6 @@ func LoadWordList(fsys fs.FS, name string) ([]string, error) {
 	if err != nil {
 		return nil, fmt.Errorf("failed to open word list: %w", err)
 	}
-	defer func() {
-		if err := f.Close(); err != nil {
-			log.Error("failed to close file", "error", err)
-		}
-	}()
 
 	scanner := bufio.NewScanner(f)
 	var words []string
@@ -27,7 +22,7 @@ func LoadWordList(fsys fs.FS, name string) ([]string, error) {
 		words = append(words, strings.TrimSpace(strings.TrimPrefix(scanner.Text(), "\ufeff")))
 	}
 
-	if err := scanner.Err(); err != nil {
+	if err := errors.Join(scanner.Err(), f.Close()); err != nil {
 		return nil, fmt.Errorf("failed to read word list: %w", err)
 	}
 

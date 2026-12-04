@@ -68,3 +68,19 @@ func TestLoadWordListStripsByteOrderMark(t *testing.T) {
 	require.NoError(t, err)
 	assert.Equal(t, []string{"abandon", "ability"}, wordList)
 }
+
+// closeErrFS serves its one file for any name, and that file fails to close.
+type closeErrFS struct{ fs.File }
+
+func (c closeErrFS) Open(string) (fs.File, error) { return c, nil }
+
+func (closeErrFS) Close() error { return fs.ErrClosed }
+
+func TestLoadWordListCloseError(t *testing.T) {
+	f, err := fstest.MapFS{"words.txt": {Data: []byte("abandon\n")}}.Open("words.txt")
+	require.NoError(t, err)
+
+	wordList, err := LoadWordList(closeErrFS{f}, "words.txt")
+	require.ErrorIs(t, err, fs.ErrClosed)
+	assert.Nil(t, wordList)
+}
