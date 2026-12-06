@@ -29,9 +29,9 @@ linters:
     - wsl_v5 # whitespace and blank-line rules
   exclusions:
     rules:
-      - path: cmd/ # CLIs print their output, and read the clock and the environment
+      - path: cmd/ # forbidigo rules do not apply in cmd/
         linters: [forbidigo]
-      - path: _test\.go # tests may read the clock and environment
+      - path: _test\.go # or in tests
         linters: [forbidigo]
   settings:
     depguard:
