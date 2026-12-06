@@ -31,12 +31,6 @@ test:
     @echo "{{RED}}{{BOLD}}Running tests...{{RESET}}"
     @go test -count=1 -cover ./... -json | tparse -progress -format plain # -count=1 disables test caching
 
-# Run tests for package
-[group('dev')]
-testpkg dir="":
-    @echo "{{RED}}{{BOLD}}Running tests in directory {{dir}}...{{RESET}}"
-    @go test -v -count=1 -cover ./{{dir}}/...
-
 # Lint and check formatting
 [group('dev')]
 lint:
