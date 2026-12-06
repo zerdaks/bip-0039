@@ -45,6 +45,11 @@ linters:
         test:
           files: ["$test"]
           allow: [$gostd, github.com/stretchr/testify, github.com/zerdaks/bip-0039]
+        subprocess: # applies everywhere, cmd/ and tests too
+          files: ["$all"]
+          deny:
+            - pkg: os/exec
+              desc: run programs from bash, not Go
     errchkjson:
       check-error-free-encoding: true # don't ask to check marshals that can't fail
     exhaustive:
