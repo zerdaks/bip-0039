@@ -37,7 +37,7 @@ linters:
     depguard:
       rules:
         base: # standard library only
-          files: ["**/internal/bip39/*.go", "**/data/*.go", "!$test"]
+          files: ["$all", "!**/cmd/*.go", "!$test"]
           allow: [$gostd]
         cmd: # wires it all together
           files: ["**/cmd/*.go", "!$test"]
